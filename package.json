@@ -1,0 +1,13 @@
+{
+  "name": "provably-fair-dice",
+  "version": "1.0.0",
+  "description": "Provably fair dice: roll-under game reference with payout, house edge math and a bet verifier.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/dice.test.mjs",
+    "table": "node tools/table.mjs",
+    "serve": "python3 -m http.server 8080"
+  },
+  "engines": { "node": ">=20" }
+}

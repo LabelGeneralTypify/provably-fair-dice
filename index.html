@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Provably Fair Dice: free roll-under demo with a built-in verifier</title>
+<meta name="description" content="Play a provably fair dice demo with practice credits only. Set a target, roll, then check the result from the server seed, client seed and nonce.">
+<link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-dice/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html" aria-current="page">Play</a><a href="verify.html">Verify a roll</a><a href="https://github.com/LabelGeneralTypify/provably-fair-dice/blob/main/math.md">Math</a></nav>
+<main>
+<h1>Provably Fair Dice</h1>
+<p class="lead">A practice dice game with play credits. No money, no accounts, nothing leaves your browser. 18+ topic: the credits have no value.</p>
+
+<section aria-labelledby="seeds">
+<h2 id="seeds">Seeds</h2>
+<div class="row"><label for="commit">Server seed commitment, SHA-256 (published before you roll)</label><div id="commit" class="out"></div></div>
+<div class="grid">
+<div class="row"><label for="client">Client seed</label><input id="client" value="my-client-seed" autocomplete="off" spellcheck="false"></div>
+<div class="row"><label>Next nonce</label><div id="nonce" class="out">0</div></div>
+</div>
+<button id="rotate" class="alt" type="button">Reveal server seed and start a new pair</button>
+<div id="revealed" class="note" style="margin-top:10px"></div>
+</section>
+
+<section aria-labelledby="bet">
+<h2 id="bet">Bet</h2>
+<div class="grid">
+<div class="row"><label for="mode">Win when the roll is</label><select id="mode"><option value="under">under the target</option><option value="over">over the target</option></select></div>
+<div class="row"><label for="target">Target (0.00 to 100.00)</label><input id="target" value="50.00" inputmode="decimal" autocomplete="off"></div>
+<div class="row"><label for="range">Roll range</label><select id="range"><option value="99.99">0.00 to 99.99, 10,000 outcomes</option><option value="100.00">0.00 to 100.00, 10,001 outcomes</option></select></div>
+<div class="row"><label for="edge">House edge setting</label><select id="edge"><option value="50">0.5%</option><option value="100" selected>1%</option><option value="200">2%</option></select></div>
+<div class="row"><label for="stake">Stake, credits</label><input id="stake" type="number" min="1" step="1" value="10"></div>
+</div>
+<div class="bar" aria-hidden="true"><i id="winzone"></i><b id="marker" style="left:0"></b></div>
+<div id="summary" class="out"></div>
+<div style="display:flex;gap:12px;margin-top:14px"><button id="go" type="button">Roll</button><button id="reset" class="alt" type="button">Reset credits</button></div>
+<p id="error" class="bad note" role="alert"></p>
+</section>
+
+<section aria-live="polite" aria-labelledby="result">
+<h2 id="result">Result</h2>
+<div class="roll" id="rollOut">&ndash;</div>
+<div id="verdict"></div>
+<div class="note">Balance: <span id="balance">1000</span> credits</div>
+</section>
+
+<section aria-labelledby="hist">
+<h2 id="hist">History</h2>
+<table><thead><tr><th class="n">Nonce</th><th>Bet</th><th class="n">Roll</th><th class="n">x</th><th class="n">Net</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="note">After you reveal the server seed, <a id="vlink" href="verify.html">open the verifier</a> with this pair filled in.</p>
+</section>
+
+<footer>Dice is a game of chance and every bet has a negative expected value. This demo uses no real money. If you gamble elsewhere, set limits, and seek help if it stops being fun. Source and math: <a href="https://github.com/LabelGeneralTypify/provably-fair-dice" style="color:var(--cyan)">provably-fair-dice</a>.</footer>
+</main>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>

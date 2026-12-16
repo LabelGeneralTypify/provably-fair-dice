@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Provably Fair Dice Verifier: recompute a roll from the seeds</title>
+<meta name="description" content="Enter the server seed, client seed and nonce to recompute a dice roll with HMAC-SHA256, check the seed commitment and see the payout for your bet.">
+<link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-dice/verify.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Play</a><a href="verify.html" aria-current="page">Verify a roll</a><a href="https://github.com/LabelGeneralTypify/provably-fair-dice/blob/main/math.md">Math</a></nav>
+<main>
+<h1>Verify a dice roll</h1>
+<p class="lead">Runs in your browser with the Web Crypto API. Nothing is sent anywhere. The scheme is HMAC-SHA256 of <code>clientSeed:nonce:0</code> keyed by the server seed. A real site may use another message layout, so check its own rules first.</p>
+<section>
+<div class="row"><label for="server">Server seed (revealed)</label><input id="server" autocomplete="off" spellcheck="false"></div>
+<div class="grid">
+<div class="row"><label for="client">Client seed</label><input id="client" autocomplete="off" spellcheck="false"></div>
+<div class="row"><label for="nonce">Nonce</label><input id="nonce" type="number" min="0" step="1" value="0"></div>
+<div class="row"><label for="range">Roll range</label><select id="range"><option value="99.99">0.00 to 99.99, 10,000 outcomes</option><option value="100.00">0.00 to 100.00, 10,001 outcomes</option></select></div>
+</div>
+<div class="row"><label for="commitment">Commitment shown before the bet (optional, SHA-256 hex)</label><input id="commitment" autocomplete="off" spellcheck="false"></div>
+<div class="grid">
+<div class="row"><label for="reported">Roll the site reported (optional)</label><input id="reported" inputmode="decimal" autocomplete="off"></div>
+<div class="row"><label for="mode">Bet (optional)</label><select id="mode"><option value="">no bet</option><option value="under">roll under</option><option value="over">roll over</option></select></div>
+<div class="row"><label for="target">Target</label><input id="target" inputmode="decimal" autocomplete="off"></div>
+<div class="row"><label for="edge">House edge, %</label><input id="edge" value="1" inputmode="decimal" autocomplete="off"></div>
+</div>
+<button id="check" type="button">Verify</button>
+</section>
+<section aria-live="polite">
+<div class="roll" id="rollOut">&ndash;</div>
+<div id="lines" class="out"></div>
+</section>
+<footer>Fixed example: server seed <code>demo-server-seed</code>, client seed <code>demo-client</code>, nonce 0 gives 97.78 on the 10,000 range and 97.79 on the 10,001 range. <a href="https://github.com/LabelGeneralTypify/provably-fair-dice" style="color:var(--cyan)">Source</a>.</footer>
+</main>
+<script type="module" src="js/verify.js"></script>
+</body>
+</html>

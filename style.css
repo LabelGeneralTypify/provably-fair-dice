@@ -1,0 +1,29 @@
+:root{--bg:#0B1426;--panel:#121d35;--line:#24324f;--text:#e6ecf7;--muted:#97a6c4;--cyan:#00E5FF;--violet:#8B5CF6;--bad:#ff7a8a;--good:#5ff2b0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+nav{display:flex;gap:18px;padding:14px 16px;max-width:760px;margin:0 auto;font-size:15px}
+nav a{color:var(--muted);text-decoration:none}nav a[aria-current]{color:var(--cyan)}
+h1{font-size:28px;margin:8px 0 6px}h2{font-size:18px;margin:0 0 12px}
+p.lead{color:var(--muted);margin:0 0 20px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin:0 0 16px}
+label{display:block;font-size:13px;color:var(--muted);margin:0 0 4px}
+input,select,button{font:inherit;color:var(--text);background:#0d172b;border:1px solid var(--line);border-radius:6px;padding:9px 10px;min-height:42px;width:100%}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.row{margin:0 0 12px}
+button{cursor:pointer;background:var(--cyan);color:#06101f;border-color:var(--cyan);font-weight:600}
+button.alt{background:transparent;color:var(--text);border-color:var(--line)}
+button:disabled{opacity:.5;cursor:default}
+.out{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;word-break:break-all}
+.roll{font-size:56px;font-weight:700;line-height:1.1;margin:4px 0;font-variant-numeric:tabular-nums}
+.win{color:var(--good)}.lose{color:var(--bad)}
+.bar{position:relative;height:14px;background:#0d172b;border:1px solid var(--line);border-radius:7px;margin:10px 0}
+.bar i{position:absolute;top:0;bottom:0;background:var(--violet);opacity:.75;border-radius:6px}
+.bar b{position:absolute;top:-4px;width:3px;height:20px;background:var(--cyan)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:1px 7px;font-size:12px;color:var(--muted)}
+.ok{color:var(--good)}.bad{color:var(--bad)}
+footer{font-size:13px;color:var(--muted);margin-top:24px}
